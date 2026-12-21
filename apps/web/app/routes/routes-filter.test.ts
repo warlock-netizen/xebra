@@ -4,7 +4,13 @@ import { type FilterableRoute, filterRoutes } from "./routes-filter";
 const ROUTES: FilterableRoute[] = [
   { slug: "base-to-sui", from: "base", fromName: "Base", to: "sui", toName: "Sui" },
   { slug: "base-to-stellar", from: "base", fromName: "Base", to: "stellar", toName: "Stellar" },
-  { slug: "stellar-to-solana", from: "stellar", fromName: "Stellar", to: "solana", toName: "Solana" },
+  {
+    slug: "stellar-to-solana",
+    from: "stellar",
+    fromName: "Stellar",
+    to: "solana",
+    toName: "Solana",
+  },
 ];
 
 describe("filterRoutes", () => {

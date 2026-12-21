@@ -12,15 +12,19 @@ export function generateMetadata() {
 
 export default async function Page() {
   const docs = await getDocs();
-  const routes = docs
-    .filter((d) => d.route)
-    .map((d) => ({
-      slug: d.route!.slug,
-      from: d.route!.from,
-      fromName: ENDPOINT_NAMES[d.route!.from],
-      to: d.route!.to,
-      toName: ENDPOINT_NAMES[d.route!.to],
-    }));
+  const routes = docs.flatMap(({ route }) =>
+    route
+      ? [
+          {
+            slug: route.slug,
+            from: route.from,
+            fromName: ENDPOINT_NAMES[route.from],
+            to: route.to,
+            toName: ENDPOINT_NAMES[route.to],
+          },
+        ]
+      : [],
+  );
   return (
     <>
       <RoutesFilter routes={routes} />
