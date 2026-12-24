@@ -44,7 +44,11 @@ describe("Russian (ru) pluralization across all plural key triples", () => {
 
   it("keeps distinct Russian inflection for one, few, and many on inflecting plural triples", () => {
     const inflecting = [
-      ["transfers.count.transferOne", "transfers.count.transferFew", "transfers.count.transferMany"],
+      [
+        "transfers.count.transferOne",
+        "transfers.count.transferFew",
+        "transfers.count.transferMany",
+      ],
       ["transfers.count.chainOne", "transfers.count.chainFew", "transfers.count.chainMany"],
       ["transfers.counted.otherOne", "transfers.counted.otherFew", "transfers.counted.otherMany"],
     ] as const;
